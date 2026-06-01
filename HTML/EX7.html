@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Invite</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        video {
+            max-width: 100%;
+            display: block;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <video width="400"
+        controls
+        oncanplay="videoReady()">
+
+        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <p id="videoText"></p>
+
+    <script>
+        function videoReady() {
+            document.getElementById("videoText").textContent =
+                "Video ready to play";
+        }
+
+        window.onbeforeunload = function () {
+            return "Are you sure you want to leave?";
+        };
+    </script>
+
+</body>
+
+</html>

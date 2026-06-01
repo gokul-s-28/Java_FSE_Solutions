@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Event Tools</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+
+        input,
+        select,
+        textarea,
+        button {
+            display: block;
+            width: 100%;
+            max-width: 320px;
+            margin-bottom: 12px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        img {
+            display: block;
+            margin: 12px 0;
+            cursor: pointer;
+            transition: width 0.2s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Interactive Event Tools</h1>
+
+    <label for="phone">Phone Number</label>
+    <input type="text"
+        id="phone"
+        placeholder="Phone Number"
+        onblur="checkPhone()">
+
+    <label for="eventFee">Choose Event</label>
+    <select id="eventFee" onchange="showFee(this.value)">
+        <option value="">Select Event</option>
+        <option value="100">Music</option>
+        <option value="200">Sports</option>
+    </select>
+
+    <p id="fee"></p>
+
+    <img src="https://picsum.photos/200/150"
+        ondblclick="zoomImage(this)"
+        alt="Event Preview">
+
+    <label for="feedback">Feedback</label>
+    <textarea id="feedback"
+        onkeyup="countText()"
+        rows="4"
+        placeholder="Enter your feedback"></textarea>
+
+    <p>Characters : <span id="count">0</span></p>
+
+    <button type="button" onclick="submitForm()">Submit</button>
+
+    <script>
+        function checkPhone() {
+            let phone = document.getElementById("phone").value;
+            if (phone.length !== 10) {
+                alert("Phone number must contain 10 digits");
+            }
+        }
+
+        function showFee(value) {
+            document.getElementById("fee").textContent =
+                value ? "Event Fee : ₹" + value : "";
+        }
+
+        function submitForm() {
+            alert("Feedback Submitted");
+        }
+
+        function zoomImage(image) {
+            image.style.width = "300px";
+        }
+
+        function countText() {
+            let text = document.getElementById("feedback").value;
+            document.getElementById("count").textContent = text.length;
+        }
+    </script>
+
+</body>
+
+</html>

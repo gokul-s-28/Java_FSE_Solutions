@@ -1,0 +1,509 @@
+/* =======================================================
+   Task 2 : CSS Syntax and Comments
+   Global color themes and clean light mode variables
+   ======================================================= */
+:root {
+    --primary-color: #2563eb;     /* Royal blue brand color */
+    --primary-dark: #1d4ed8;      /* Deep blue for button hovers */
+    --bg-page: #f8fafc;           /* Light slate page background */
+    --bg-card: #ffffff;           /* Clean white card backgrounds */
+    --text-main: #1e293b;         /* Dark gray for major text and headings */
+    --text-muted: #475569;        /* Medium gray for body paragraphs */
+    --border-color: #cbd5e1;      /* Standard grey border divider */
+}
+
+/* =======================================================
+   Task 3 : Universal Selector
+   Reset default browser padding and margins
+   ======================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Page wrapper container to center content and adapt to PC/Laptops */
+.app-container {
+    max-width: 1200px; /* Scales wider for high-resolution PC displays */
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 20px;
+}
+
+/* Styling fluid H1 text inside the container */
+h1 {
+    font-size: clamp(1.6rem, 5vw, 2.2rem); /* Dynamic font sizing matching screen widths */
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* =======================================================
+   Task 4 : Body Background Styling
+   Applying light slate mode with internal override safety
+   ======================================================= */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-page) !important;
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 20px 0;
+}
+
+/* =======================================================
+   Task 3 : ID Selector
+   Hero header section styling
+   ======================================================= */
+#mainHeader {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); /* Deep professional blue gradient */
+    color: #ffffff;
+    padding: clamp(24px, 6vw, 36px) 20px; /* Fluid vertical padding based on screen size */
+    margin-top: 25px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.1);
+}
+
+#mainHeader h2 {
+    color: #ffffff;
+    margin-bottom: 0;
+    font-size: clamp(1.2rem, 4.5vw, 1.8rem); /* Scales beautifully down on smartphone screens */
+    font-weight: 600;
+    letter-spacing: -0.2px;
+}
+
+/* Remove underlines inside the ID block */
+#mainHeader h2::after {
+    display: none;
+}
+
+/* =======================================================
+   Task 3 : Element Selector
+   Section headings styling
+   ======================================================= */
+h2 {
+    font-size: clamp(1.15rem, 4vw, 1.4rem); /* Fluid section headers */
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 15px;
+    text-align: center;
+    padding-top: 10px;
+}
+
+/* Center accent line for section headings */
+h2::after {
+    content: "";
+    display: block;
+    width: 35px;
+    height: 3px;
+    background-color: var(--primary-color);
+    margin: 6px auto 0 auto;
+    border-radius: 2px;
+}
+
+/* Spacing out anonymous layout sections */
+section {
+    margin: clamp(30px, 8vw, 45px) 0; /* Fluid margin between content blocks */
+}
+
+/* =======================================================
+   Task 6 : Navigation Styling
+   Sticky navigation bar adaptive layout
+   ======================================================= */
+nav {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    padding: 10px 24px;
+    border-radius: 30px; /* Compact pill shape */
+    margin-top: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    position: sticky;
+    top: 15px;
+    z-index: 100;
+    transition: max-width 0.2s ease-in-out;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Allows wrap adjustments on narrower screens */
+    gap: 10px 30px; /* Row and column gap styling */
+}
+
+nav ul li {
+    padding: 5px 0;
+}
+
+/* =======================================================
+   Task 6 : Link Styling
+   Navbar link indicators
+   ======================================================= */
+a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s ease-in-out;
+}
+
+a:hover {
+    color: var(--primary-color);
+}
+
+a:active {
+    color: var(--primary-dark);
+}
+
+a:visited {
+    color: #6b7280;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 4px;
+}
+
+/* =======================================================
+   Task 3 & 8 : Event Card Styling
+   Flex grid layouts and standard outlines
+   ======================================================= */
+.eventSection {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.eventCard {
+    background-color: var(--bg-card);
+    
+    /* Outlines and borders cushioned to fit perfectly together */
+    border: 2px solid #9ca3af;
+    outline: 2px dashed #bfdbfe; 
+    outline-offset: 4px;
+    
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, outline-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.eventCard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    border-color: var(--primary-color);
+    outline-color: #60a5fa;
+}
+
+.eventCard h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 8px;
+}
+
+.eventCard p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    flex-grow: 1;
+}
+
+/* =======================================================
+   Task 3 : Grouping Selector
+   Heading and text spacing
+   ======================================================= */
+h3, p {
+    line-height: 1.6;
+    letter-spacing: 0.1px;
+}
+
+/* =======================================================
+   Task 2 : CTA Button Styling
+   Primary interface buttons
+   ======================================================= */
+.cta-button {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, width 0.15s ease;
+    width: fit-content;
+}
+
+.cta-button:hover {
+    background-color: var(--primary-dark);
+}
+
+/* =======================================================
+   Task 6 : List Styling
+   Ordered category list presentation centered on page
+   ======================================================= */
+ol {
+    list-style-type: square;
+    list-style-position: inside;
+    margin-top: 15px;
+    max-width: 260px; /* Centering block layout */
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 10px;
+}
+
+ol li {
+    margin: 10px 0;
+    color: var(--text-main);
+    font-weight: 500;
+    transition: color 0.15s ease;
+}
+
+/* Customize list square bullet tag styles */
+ol li::marker {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+ol li:hover {
+    color: var(--primary-color);
+}
+
+/* =======================================================
+   Task 7 : Table Styling
+   Clean structured data grids
+   ======================================================= */
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    border: 1px solid var(--border-color);
+    padding: 12px;
+}
+
+th {
+    background-color: #e0f2fe; /* Pastel light-blue table header */
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+tr:hover {
+    background-color: #f1f5f9;
+}
+
+/* =======================================================
+   Task 8 : Form Styling
+   Feedback inputs layout
+   ======================================================= */
+form {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    border-radius: 8px;
+    max-width: 500px;
+    margin: 20px auto;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+    transition: border-color 0.15s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* =======================================================
+   Task 8 : Hidden and None
+   ======================================================= */
+.hiddenBox {
+    visibility: hidden;
+}
+
+.noneBox {
+    display: none;
+}
+
+/* =======================================================
+   Task 9 : Multiple Column Layout
+   Multi-column news block
+   ======================================================= */
+.newsArticle {
+    margin-top: 15px;
+    column-count: 2;
+    column-gap: 30px;
+    column-rule: 1px solid var(--border-color);
+    text-align: justify;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+/* =======================================================
+   Task 10 : Footer
+   ======================================================= */
+footer {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    border-radius: 6px;
+}
+
+footer p {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+}
+
+/* =======================================================
+   Task 10 : Media Query - LAPTOP & TABLET (max-width: 1024px)
+   ======================================================= */
+img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+@media screen and (max-width: 1024px) {
+    .app-container {
+        padding: 0 15px;
+    }
+}
+
+/* =======================================================
+   Task 10 : Media Query - MEDIUM TABLETS (max-width: 768px)
+   ======================================================= */
+@media screen and (max-width: 768px) {
+    body {
+        padding: 15px 0;
+    }
+    
+    .app-container {
+        padding: 0 10px;
+    }
+    
+    nav {
+        max-width: 100%; /* Spans full width on tablets for padding space */
+        border-radius: 12px;
+        padding: 8px 15px;
+        top: 10px;
+    }
+    
+    nav ul {
+        flex-direction: row; /* Stays horizontal on tablets, wrapping naturally */
+        justify-content: center;
+        gap: 8px 20px;
+    }
+    
+    .eventSection {
+        grid-template-columns: 1fr; /* Event cards stack to single column */
+        gap: 15px;
+    }
+    
+    ol {
+        padding-left: 5px;
+    }
+    
+    .newsArticle {
+        column-count: 1; /* News columns collapse to normal text flows */
+    }
+    
+    /* Touch-Scrollable Table Schedule prevents horizontal overflow */
+    table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+    }
+    
+    img {
+        width: 80%;
+    }
+}
+
+/* =======================================================
+   Task 10 : Media Query - SMARTPHONES (max-width: 480px)
+   ======================================================= */
+@media screen and (max-width: 480px) {
+    body {
+        padding: 10px 0;
+    }
+    
+    .app-container {
+        padding: 0 8px; /* Compact padding to maximize mobile reading space */
+    }
+    
+    h1 {
+        margin-top: 20px !important;
+    }
+    
+    nav {
+        border-radius: 8px;
+        padding: 8px 10px;
+        top: 5px;
+    }
+    
+    nav ul {
+        flex-direction: column; /* Stack navbar links on small screens */
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .eventCard {
+        padding: 18px; /* Tighter margins to fit outlines comfortably */
+        outline-offset: 3px;
+    }
+    
+    /* Full-width thumb-friendly mobile buttons */
+    .cta-button {
+        width: 100%;
+        text-align: center;
+    }
+    
+    form {
+        padding: 16px;
+        margin: 15px auto;
+        width: 100%; /* Takes full container width */
+    }
+    
+    input, textarea {
+        padding: 8px 12px;
+        margin-bottom: 12px;
+    }
+}

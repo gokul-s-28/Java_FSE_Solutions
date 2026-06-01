@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+
+    <style>
+        form {
+            width: 40%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        input,
+        select,
+        textarea {
+            margin-bottom: 10px;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Event Registration</h2>
+
+    <form onsubmit="return showMessage(event)">
+
+        <input type="text"
+            placeholder="Enter Name"
+            required
+            autofocus>
+
+        <input type="email"
+            placeholder="Enter Email"
+            required>
+
+        <input type="date" required>
+
+        <select>
+            <option>Music Event</option>
+            <option>Sports Event</option>
+            <option>Food Event</option>
+        </select>
+
+        <textarea placeholder="Message"></textarea>
+
+        <button type="submit">Register</button>
+
+        <output id="result"></output>
+
+    </form>
+
+    <script>
+
+        function showMessage(event) {
+            event.preventDefault();
+            document.getElementById("result").innerHTML =
+                "Registration Successful";
+            return false;
+        }
+
+    </script>
+
+</body>
+
+</html>

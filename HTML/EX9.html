@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Geolocation</title>
+</head>
+
+<body>
+
+    <button onclick="findLocation()">
+        Find Nearby Events
+    </button>
+
+    <p id="location"></p>
+
+    <script>
+
+        function findLocation() {
+
+            if (navigator.geolocation) {
+
+                navigator.geolocation.getCurrentPosition(
+
+                    function (position) {
+
+                        document.getElementById("location").innerHTML =
+
+                            "Latitude : " +
+                            position.coords.latitude +
+
+                            "<br>Longitude : " +
+                            position.coords.longitude;
+                    },
+
+                    function (error) {
+
+                        alert(error.message);
+                    },
+
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 5000
+                    }
+                );
+            }
+
+            else {
+
+                alert("Geolocation not supported");
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
